@@ -6,10 +6,6 @@ const ItemBlock = ({ item, onLinkClick }) => {
   const [showItems, setShowItems] = useState(false);
 
   const createClickHandler = (link) => (e) => {
-    if (link.url.startsWith('https://twitter.com')) {
-      return true;
-    }
-
     e.preventDefault();
     onLinkClick(link);
   }

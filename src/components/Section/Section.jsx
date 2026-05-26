@@ -18,7 +18,7 @@ const statuses = ['captured', 'destroyed', 'damaged', 'abandoned'];
 
 const Section = ({ type, range }) => {
   const [showDetails, setShowDetails] = useState(false);
-  const { setImage } = useContext(ImagePreviewContext);
+  const { setImage, setTweetId } = useContext(ImagePreviewContext);
   const rusItems = stats.find(s => s.type.toLowerCase() === type && s.country === 'Russia') ?? {};
   const ukrItems = stats.find(s => s.type.toLowerCase() === type && s.country === 'Ukraine') ?? {};
 
@@ -67,7 +67,14 @@ const Section = ({ type, range }) => {
     }
   }, [range]);
 
-  const handleLinkClick = ({ url }) => setImage(url);
+  const handleLinkClick = ({ url }) => {
+    const tweetMatch = url.match(/(?:twitter\.com|x\.com)\/\w+\/status\/(\d+)/);
+    if (tweetMatch) {
+      setTweetId(tweetMatch[1]);
+    } else {
+      setImage(url);
+    }
+  };
 
   const rusDelta = (ukrStats.captured ?? 0) - rusStats.total;
   const ukrDelta = (rusStats.captured ?? 0) - ukrStats.total;
