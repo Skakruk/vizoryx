@@ -37,3 +37,10 @@
 .tweetWrapper > div {
   width: 100%;
 }
+
+.tweetLoading {
+  color: #8899a6;
+  font-size: 14px;
+  padding: 16px;
+  text-align: center;
+}

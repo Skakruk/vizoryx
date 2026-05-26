@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from "react";
-import { TwitterTweetEmbed } from "react-twitter-embed";
+import { createContext, useContext, useEffect, useState } from "react";
+import { Tweet } from "react-twitter-widgets";
 import cls from "./styles.module.css";
 
 export const ImagePreviewContext = createContext({
@@ -35,16 +35,23 @@ export const ImagePreviewProvider = ({ children }) => {
 
 const ImagePreview = () => {
   const { image, tweetId, close } = useContext(ImagePreviewContext);
+  const [tweetLoading, setTweetLoading] = useState(true);
+
+  useEffect(() => {
+    setTweetLoading(true);
+  }, [tweetId]);
+
   if (!image && !tweetId) return null;
 
   return (
     <div className={cls.wrapper} onClick={close}>
       {tweetId ? (
         <div className={cls.tweetWrapper}>
-          <TwitterTweetEmbed
+          {tweetLoading && <div className={cls.tweetLoading}>Loading tweet...</div>}
+          <Tweet
             tweetId={tweetId}
-            placeholder="Loading tweet..."
             options={{ width: 500, maxWith: 500, theme: "dark" }}
+            onLoad={() => setTweetLoading(false)}
           />
         </div>
       ) : (
