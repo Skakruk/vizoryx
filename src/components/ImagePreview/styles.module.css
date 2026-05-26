@@ -24,3 +24,23 @@
   background-color: rgba(58, 44, 44, 0.8);
   z-index: -1;
 }
+
+.tweetWrapper {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.tweetWrapper > div {
+  width: 100%;
+}
+
+.tweetLoading {
+  color: #8899a6;
+  font-size: 14px;
+  padding: 16px;
+  text-align: center;
+}
