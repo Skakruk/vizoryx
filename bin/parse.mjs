@@ -7,11 +7,16 @@ import imgCache from "./cache/images.json" with { type: "json" };
 const machineryName = /^(?<total>\d+) (?<name>[A-z-0-9/\s'"().]+)/m;
 const typeNameRegExp = /^(?!(Ukraine|Russia))(?<type>.+) \((\d+), of which (.+)\)/m;
 
+// Oryx's RU and UA pages name some categories differently; use the fuller name for both
 const replaceTypeName = {
+  Radars: "Radars And Communications Equipment",
   "Engineering Vehicles": "Engineering Vehicles and Equipment",
+  // Oryx names it "Radars" for Russia and the long name for Ukraine
   Radars: "Radars And Communications Equipment",
   "Naval Ships": "Naval Ships and Submarines",
-  "Trucks, Vehicles, and Jeeps": "Trucks, Vehicles, Jeeps, and Trains",
+  "Trucks, Vehicles, and Jeeps": "Trucks and similar vehicles",
+  "Trucks, Vehicles, Jeeps, and Trains": "Trucks and similar vehicles",
+  "Artillery Support Vehicles And Equipment": "Artillery and Missile Support Vehicles And Equipment",
 };
 
 const cookieJar = new CookieJar();
