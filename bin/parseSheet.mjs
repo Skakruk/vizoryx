@@ -6,9 +6,13 @@ const parser = new PublicGoogleSheetsParser();
 
 const replaceCategoryNames = {
   'engineering vehicles': 'engineering vehicles and equipment',
+  // the sheet has Russia_Radars and Ukraine_Radars_And_Communications_Equipment
   'radars': 'radars and communications equipment',
   'mine-resistant ambush protected': 'mine-resistant ambush protected (mrap) vehicles',
-  'trucks, vehicles and jeeps': 'trucks, vehicles, jeeps, and trains',
+  // Oryx renamed these; the sheet keeps old columns, so fold both into the new name
+  'trucks, vehicles and jeeps': 'trucks and similar vehicles',
+  'trucks, vehicles, jeeps, and trains': 'trucks and similar vehicles',
+  'artillery support vehicles and equipment': 'artillery and missile support vehicles and equipment',
   'naval ships': 'naval ships and submarines',
   'multiple rocket launchers': 'rocket and missile artillery'
 };
